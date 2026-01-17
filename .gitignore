@@ -1,0 +1,26 @@
+# Binaries
+ask-service/ask-service
+*.exe
+*.test
+*.out
+
+# Environment Variables
+.env
+
+# Data and Volumes
+data/
+*.db
+*.sqlite
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Key files (just in case)
+*.pem
+*.key

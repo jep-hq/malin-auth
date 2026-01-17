@@ -1,0 +1,34 @@
+include:
+  - ../../tes/tes/stacks/zitadel/compose.yaml
+
+services:
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - ask-service
+      - zitadel
+
+  ask-service:
+    build: ./ask-service
+    volumes:
+      - ask_data:/data
+    restart: unless-stopped
+
+  zitadel:
+    # No extra configuration needed, just ensuring it's running
+
+networks:
+  zitadel:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:
+  ask_data:

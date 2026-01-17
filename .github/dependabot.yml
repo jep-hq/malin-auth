@@ -1,0 +1,22 @@
+version: 2
+updates:
+  # Maintain Go modules for the ask-service
+  - package-ecosystem: "gomod"
+    directory: "/ask-service"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+
+  # Maintain Docker images in the root docker-compose.yml
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+
+  # Maintain Docker images in the ask-service Dockerfile
+  - package-ecosystem: "docker"
+    directory: "/ask-service"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
