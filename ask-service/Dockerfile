@@ -7,7 +7,7 @@ RUN go mod tidy
 COPY . .
 RUN CGO_ENABLED=0 go build -o ask-service .
 
-FROM alpine:3.23.2
+FROM alpine:3.23.3
 WORKDIR /app
 COPY --from=builder /app/ask-service .
 RUN mkdir /data
